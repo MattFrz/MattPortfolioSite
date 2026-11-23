@@ -17,7 +17,7 @@ Keep the clean monochrome layout and strong typography. The introduction should 
 
 ## Homepage
 
-Short introduction, three project chapters, experience, personal interests with an authentic hackathon photo, then contact. Each project shows its purpose, contribution, two technical highlights, write-up/code/demo links, and a screenshot. Tall screenshots have capped widths and keep their natural aspect ratios.
+Short introduction, project chapters in reverse chronological order, experience, personal interests with an authentic hackathon photo, then contact. Each project shows its purpose, contribution, two technical highlights, write-up and code links, a live demo or replay guide, and a screenshot. Tall screenshots have capped widths and keep their natural aspect ratios.
 
 Metrics belong with their projects or jobs. Detailed benchmark conditions, team ownership, architecture, test coverage, and limitations belong in write-ups. The Urbanova job trace appears in its write-up and is explicitly illustrative, not live telemetry.
 

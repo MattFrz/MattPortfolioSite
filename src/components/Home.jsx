@@ -45,7 +45,8 @@ function Chapter({ project }) {
         <p className="chapter-links">
           <More to={'/work/' + project.slug}>Read the write-up</More>
           <More href={project.code} external>View the code</More>
-          <More href={project.live} external>Try the demo</More>
+          {project.live && <More href={project.live} external>Try the demo</More>}
+          {project.demoGuide && <More href={project.demoGuide} external>Replay instructions</More>}
         </p>
       </Reveal>
       <div className="showcase">
@@ -87,9 +88,7 @@ export default function Home() {
       <Hero />
 
       <div id="work" className="chapters">
-        <Chapter project={bySlug.urbanova} />
-        <Chapter project={bySlug['itch-engine']} />
-        <Chapter project={bySlug['ai-quant-council']} />
+        {projects.map((project) => <Chapter key={project.slug} project={project} />)}
       </div>
 
       <section className="band" aria-labelledby="experience">

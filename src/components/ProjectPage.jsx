@@ -6,6 +6,7 @@ import { External, SectionHeading } from './Sheet'
 import { BarFigure, FlowFigure, PhotoGallery, StageTrace } from './Figures'
 
 function ArchitectureFigure({ project }) {
+  if (project.detail.flow) return <FlowFigure {...project.detail.flow} />
   if (project.slug === 'urbanova') return <LiveTrace traces={liveTraces} compact label="Illustrative replay of the Urbanova job pipeline" />
   if (project.slug === 'ai-quant-council') {
     return <FlowFigure caption="Running a 60 to 90 second research job outside the HTTP request." steps={quantFlow}
@@ -34,7 +35,8 @@ export default function ProjectPage({ slug }) {
         <p className="hero-sub">{p.summary}</p>
         <div className="btn-row">
           <External className="btn btn-primary" href={p.code} label={p.name + ' source code on GitHub'}><FiGithub aria-hidden="true" />Code</External>
-          <External className="btn" href={p.live} label={p.name + ' live demo'}>Live demo</External>
+          {p.live && <External className="btn" href={p.live} label={p.name + ' live demo'}>Live demo</External>}
+          {p.demoGuide && <External className="btn" href={p.demoGuide} label={p.name + ' dashboard replay instructions'}>Replay instructions</External>}
         </div>
         <dl className="fact-list">
           <div><dt>Team</dt><dd>{p.team === 'Solo' ? 'Solo' : p.team}</dd></div>

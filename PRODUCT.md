@@ -35,7 +35,7 @@ Introduce Matt as a computer science student at Western, from Toronto, with inte
 ## Capabilities and Constraints
 
 - Existing React 19 + Vite single-page site deployed on Vercel (https://mattportfoliositetau.vercel.app).
-- Featured projects: Urbanova (Hack the Valley 11, Oct 2026, team of four), Nasdaq ITCH Market Data Engine (solo, Aug 2026), AI Quant Council (IgnitionHacks V7, Aug 2026, team of four).
+- Featured projects: Beacon (Hack Western 13, Nov 2026, team of four), Urbanova (Hack the Valley 11, Oct 2026, team of four), Nasdaq ITCH Market Data Engine (solo, Aug 2026), AI Quant Council (IgnitionHacks V7, Aug 2026, team of four).
 - Experience: University Pension Plan Ontario (Analyst Intern, Strategic Initiatives (Software Development), May 2026 to present); After Image Inc (Co-Founder / Developer, Jun 2025 to May 2026); K&D Consulting (Data Engineer & Business Analyst, May 2024 to Sep 2025).
 - Concise homepage summaries with deeper project pages; not a resume dump.
 - Public contact: email, GitHub, LinkedIn. No phone number on the site.
@@ -48,7 +48,7 @@ Preserve the clean monochrome direction, strong typography, and restrained blue 
 
 ## Evidence on Hand
 
-- Public repos and live demos for all three featured projects (links in the content files).
+- Every project has a public repository. Beacon includes instructions for replaying a recording on a laptop. The other three projects have live web demos.
 - Resume PDFs: `public/resume.pdf` (SWE version).
 - Verified in repos (Nov 2026): ITCH README results (14,270,119 events; 3,774,380 checkpoints and 226,462,800 field comparisons against Databento mbp-10 with 0 mismatches; duplicate-execution bug; 23.27 ns/message and 43.0M messages/s in-memory with 0 allocations per message on one pinned core; backtest +$378 naive vs -$1,598 realistic, 37.3% passive fill rate). Urbanova team-contribution section lists Matt's lane. AI Quant Council `docs/team_ownership.md` lists Matt's lane (data, backtester, risk engine, job runner, result cache, C++); tests.md reports 229 passing, 4 skipped.
 - No screenshots of employer systems may be published. No testimonials, user counts, revenue, or adoption figures exist; none may be invented.

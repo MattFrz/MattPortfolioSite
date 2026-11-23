@@ -20,6 +20,55 @@ export const profile = {
 
 export const projects = [
   {
+    slug: 'beacon',
+    name: 'Beacon',
+    context: 'Hack Western 13',
+    date: 'Nov 2026',
+    team: 'Nathan, Munadir, Zain, and me',
+    role: 'QNX process supervision, shared memory, and telemetry',
+    summary: 'A chest-worn Raspberry Pi that gives a spoken direction to an item its camera has seen. We built it for blind and low-vision wearers and ran the camera, object detection, depth estimation, and audio guidance on the Pi.',
+    built: [
+      'C supervisor for process scheduling, heartbeat checks, and restarts on QNX',
+      'Shared-memory contract with Munadir for exchanging detections and guidance state',
+      'Read-only telemetry for the laptop dashboard',
+    ],
+    stack: ['C', 'QNX 8.0', 'Raspberry Pi 5', 'Python', 'ONNX Runtime', 'OpenCV'],
+    code: 'https://github.com/MattFrz/Beacon-Hack-Western-13-',
+    demoGuide: 'https://github.com/MattFrz/Beacon-Hack-Western-13-/tree/main/laptop/dashboard#run-no-pi-needed',
+    detail: {
+      problem: 'A cane helps someone move through a room. Finding a particular object in that room is a different task. We wanted a wearer to be able to ask for a bottle they had passed and hear where to turn, even if the bottle had no tracker attached.',
+      product: 'The chest camera detects a small set of everyday items. When the wearer requests one the device has seen during the session, Beacon gives a short spoken bearing. The team also built a reach cue on recorded input, with ticks that pan toward the target and speed up as the hand gets closer.',
+      teamNote: 'Nathan built camera capture, perception, and the relay that publishes detections. Munadir built the guidance and voice software. Zain built the laptop bridge and 3D dashboard.',
+      mine: [
+        'I wrote the C supervisor that starts the guidance and relay processes with their QNX scheduling priorities, checks the guidance heartbeat, and restarts failed processes with backoff.',
+        'Munadir and I defined the shared-memory layout and sequence numbers. Readers can detect when a writer changes a record halfway through a read.',
+        'I built the read-only telemetry sender that reports detections, audio cues, and process health to the laptop. Zain and I shared ownership of the telemetry format.',
+      ],
+      architecture: 'A camera frame feeds the detection and depth models. A relay writes the newest result to shared memory, and the 60 Hz guidance loop reads it whenever it needs to choose a cue. The supervisor watches the processes independently. The laptop listens over the local network, so the wearer can keep getting audio with the dashboard disconnected.',
+      flow: {
+        caption: 'How a camera observation becomes a spoken cue on the Pi.',
+        steps: [
+          { title: 'Camera', detail: 'Captures a frame', out: 'frame' },
+          { title: 'Perception', detail: 'Detects items and estimates depth', out: 'record' },
+          { title: 'Relay', detail: 'Publishes the newest observation', out: 'state' },
+          { title: 'Guidance', detail: 'Selects and plays an audio cue' },
+        ],
+      },
+      hardProblem: {
+        title: 'What should the wearer hear if the camera feed goes quiet?',
+        body: [
+          'A delayed detection and a dead relay look alike at first. Repeating the last direction indefinitely could send someone toward an item that has moved. Guidance briefly holds the last cue, then tells the wearer it has lost the target.',
+          'We stopped the relay on the Pi during a test. Guidance announced the loss and ran for 1,800 cycles without missing a deadline. Starting a fresh relay brought the cue back while the same guidance process kept running.',
+        ],
+      },
+      evidence: [
+        'On the loaner Pi 5, detection and depth ran on a recorded clip while guidance completed 1,500 cycles at 60 Hz with zero missed deadlines. The worst measured lateness was 4.7 ms.',
+        'In a separate test on the Pi, we stopped the guidance process itself. My supervisor logged the fault and restarted guidance in about 100 ms without rebooting the device.',
+      ],
+      limits: 'Our sighted team has yet to test Beacon with blind or low-vision wearers. The prototype recognizes six item names. Live hand tracking and camera-microphone input were unavailable on the loaner, and its distance estimates still need calibration. Obstacle, stair, and traffic detection are outside its scope.',
+    },
+  },
+  {
     slug: 'urbanova',
     name: 'Urbanova',
     context: 'Hack the Valley 11',
@@ -304,6 +353,20 @@ export const liveTraces = [
 export const home = {
   intro: 'I’m a computer science student at Western, from Toronto. I’m interested in software, markets, and AI. I’ve built an order book engine, worked on investment research tools, and teamed up with friends to simulate Toronto transit.',
   chapters: {
+    beacon: {
+      headline: 'Beacon',
+      lede: 'A chest-worn object finder designed for blind and low-vision wearers. Once its camera has spotted a bottle, Beacon can tell the wearer which way to turn to find it again.',
+      credit: 'Built with Nathan, Munadir, and Zain at Hack Western 13. I wrote the QNX process supervisor and the telemetry sender for our laptop dashboard.',
+      details: [
+        'Object detection and audio run separately on the Pi. If fresh detections stop arriving, guidance tells the wearer it has lost the target.',
+        'When we stopped the guidance process on our loaner Pi 5, my supervisor restarted it in about 100 ms without a reboot.',
+      ],
+      shot: {
+        src: '/images/beacon-camera-depth.webp', width: 320, height: 362, maxWidth: 320,
+        alt: 'Two drink containers on a table are boxed in yellow and labelled “bottle”. The same boxes appear below on a purple and orange depth map.',
+        caption: 'A frame from Nathan’s recorded perception demo, with the camera view above and estimated depth below. The distance labels are uncalibrated.',
+      },
+    },
     urbanova: {
       headline: 'Urbanova',
       lede: 'A simulation of nine stops on Toronto’s 505 Dundas streetcar, showing how new housing could change crowding and waits.',
